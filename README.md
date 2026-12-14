@@ -2,6 +2,13 @@
 
 **一个凭据泄露，worst case 能碰到什么？** 从 principal 出发做图可达性 BFS，输出每个可达资源 + 到达它的最短授权链。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/blast-radius.git"
+blast-radius --help  # 装完直接可用；不想装就用 python -m blast_radius
+```
+
 ## 3 步跑通
 
 ```bash

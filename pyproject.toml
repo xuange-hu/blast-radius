@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Worst-case reachable resource graph from a leaked credential, with shortest grant paths"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 blast-radius = "blast_radius.__main__:main"
