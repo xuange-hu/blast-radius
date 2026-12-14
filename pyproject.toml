@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blast-radius"
+version = "0.1.0"
+description = "Worst-case reachable resource graph from a leaked credential, with shortest grant paths"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+blast-radius = "blast_radius.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["blast_radius"]
