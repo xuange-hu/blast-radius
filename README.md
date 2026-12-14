@@ -26,10 +26,11 @@ python -m blast_radius --policy /tmp/policy.json --principal user:intern --forma
 真实输出：
 
 ```
-blast-radius: user:intern -> 2 reachable node(s)
+blast-radius: user:intern -> 3 reachable node(s)
   depth=1 user:intern -> role:deploy
+  depth=1 user:intern -> s3:public-logo
   depth=2 user:intern -> role:deploy -> secret:prod-db
-note: reachability is worst-case: assumes every grant is exercised and ignores conditions...
+note: reachability is worst-case: assumes every grant is exercised and ignores conditions/boundary permissions — verify each path manually
 ```
 
 ## 为什么不一样
@@ -42,7 +43,7 @@ note: reachability is worst-case: assumes every grant is exercised and ignores c
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向

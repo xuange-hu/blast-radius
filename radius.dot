@@ -1,0 +1,7 @@
+digraph blast {
+  rankdir=LR;
+  node [shape=box];
+  "user:intern" -> "role:deploy" [label="assumeRole"];
+  "user:intern" -> "s3:public-logo" [label="read"];
+  "role:deploy" -> "secret:prod-db" [label="read"];
+}
