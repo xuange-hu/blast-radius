@@ -1,4 +1,5 @@
 # blast-radius
+[![ci](https://github.com/xuange-hu/blast-radius/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/blast-radius/actions/workflows/ci.yml)
 
 **一个凭据泄露，worst case 能碰到什么？** 从 principal 出发做图可达性 BFS，输出每个可达资源 + 到达它的最短授权链。
 
