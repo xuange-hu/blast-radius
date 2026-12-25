@@ -38,8 +38,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-depth", type=int, default=8)
     args = ap.parse_args(argv)
 
-    with open(args.policy, encoding="utf-8") as fh:
-        policy = json.load(fh)
+    try:
+        with open(args.policy, encoding="utf-8") as fh:
+            policy = json.load(fh)
+    except (OSError, ValueError) as exc:
+        print(f"blast-radius: error: {exc}", file=sys.stderr)
+        return 2
     report = compute_blast(args.principal, policy, max_depth=args.max_depth)
 
     if args.format == "json":

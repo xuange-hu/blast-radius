@@ -69,3 +69,7 @@ def test_formats_agree_and_dot_valid(tmp_path):
     data = json.loads(js.stdout)
     assert data["reachable_count"] == txt.stdout.count("depth=")
     assert dot.stdout.startswith("digraph blast {") and "secret:prod-db" in dot.stdout
+
+def test_missing_or_invalid_input_exits_two(tmp_path):
+    from blast_radius.__main__ import main
+    assert main(['--policy', str(tmp_path / 'missing-input'), '--principal', 'viewer']) == 2
